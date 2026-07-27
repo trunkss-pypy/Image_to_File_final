@@ -3,7 +3,8 @@ backend.py — Ultimate Snippet Finder Backend
 Clean version (replaces old img2file.py)
 
 All Eel-exposed functions and core logic.
-No global tkinter root — lazy init to avoid Eel conflicts.
+Uses Windows native dialogs (via ctypes) instead of tkinter
+to avoid thread-safety issues with Eel's background calls.
 """
 
 import os
@@ -28,8 +29,8 @@ import tarfile
 import re
 import base64
 import io
-import tkinter as tk
-from tkinter import filedialog
+import ctypes
+from ctypes import wintypes
 
 import eel
 
@@ -38,7 +39,6 @@ os.environ["OPENCV_FFMPEG_LOGLEVEL"] = "quiet"
 warnings.filterwarnings("ignore", category=UserWarning)
 
 try:
-    import py7zr
 except ImportError:
     py7zr = None
 try:
