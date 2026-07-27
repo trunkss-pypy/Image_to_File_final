@@ -23,7 +23,7 @@ sys.path.insert(0, SCRIPT_DIR)
 eel.init(FRONTEND_DIR, allowed_extensions=['.html', '.css', '.js', '.png', '.jpg', '.ico'])
 
 # Import backend module – this triggers @eel.expose registration
-import img2file  # noqa: F401
+import backend  # noqa: F401
 
 
 def main():
